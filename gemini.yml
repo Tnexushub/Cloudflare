@@ -1,0 +1,39 @@
+name: Gemini Edit
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  run-gemini:
+    if: startsWith(github.event.comment.body, '@gemini ') && github.event.comment.author_association == 'OWNER'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Gemini CLI
+        run: npm install -g @google/gemini-cli
+
+      - name: Apply requested edit
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PROMPT: ${{ github.event.comment.body }}
+        run: |
+          gemini -p "Read GEMINI.md first. Follow its rules and fulfill this request directly by editing files in the repo: $PROMPT" --yolo
+
+      - name: Commit and push to main
+        run: |
+          git config user.name "gemini-bot"
+          git config user.email "actions@github.com"
+          git add -A
+          git diff --cached --quiet || (git commit -m "Update via @gemini" && git push origin main)

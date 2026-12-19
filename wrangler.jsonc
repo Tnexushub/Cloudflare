@@ -1,5 +1,6 @@
 {
-  "name": "your-worker-name",
-  "main": "src/index.js",
+  "name": "ai",
+  "main": "index.js",
   "compatibility_date": "2026-12-18"
 }
+

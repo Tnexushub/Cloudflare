@@ -1,16 +1,16 @@
 # Cloudflare Worker: `ai`
 
 ## Project Setup
-- Repository: `Tnexushub/Cloud`
+- Repository: `Tnexushub/Cloudflare`
 - Platform: Cloudflare Workers
-- Config file: `wrangler.jsonc` (`name`: `"ai"`, `main`: `"src/index.js"`)
+- Config file: `wrangler.jsonc` (`name`: `"ai"`, `main`: `"index.js"`)
 - Deploy method: Automatic deploy on push to `main` via `npx wrangler deploy`
 - Secrets: Stored in Cloudflare runtime Variables and Secrets (never hardcode API keys or tokens in source files)
 
 ## Folder Layout
-- `src/index.js` — Main `fetch` entry point and request router only
-- `src/routes/` — One file per page or API endpoint
-- `src/lib/` — Shared helpers, API clients, and database logic
+- `index.js` — Main `fetch` entry point and request router only
+- `routes/` — One file per page or API endpoint
+- `lib/` — Shared helpers, API clients, and database logic
 - `public/` — Static assets (HTML, CSS, client JS) if served
 
 ## Rules for Every Edit
